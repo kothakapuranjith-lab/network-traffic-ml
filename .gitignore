@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.pyc
+
+# Virtual env
+venv/
+env/
+
+# Large datasets
+data/*.csv
+
+# Model files (optional - if large)
+model/*.pkl
+
+# OS
+.DS_Store
+Thumbs.db
+webapp/uploads/

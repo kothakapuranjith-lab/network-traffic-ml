@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container">
+
+<div class="text-center mb-5">
+
+<h1 class="display-5 fw-bold">
+Network Traffic Analysis & Intelligent Mitigation System
+</h1>
+
+<p class="lead">
+AI-powered cybersecurity platform that detects malicious network traffic
+and recommends mitigation strategies in real time.
+</p>
+
+</div>
+
+
+<div class="card shadow-lg p-4">
+
+<h4 class="mb-3">Upload Network Traffic Dataset</h4>
+
+<form method="POST" enctype="multipart/form-data">
+
+<input type="file" name="dataset" class="form-control" required>
+
+<button class="btn btn-dark mt-3">
+Analyze Traffic
+</button>
+
+</form>
+
+</div>
+
+
+<div class="row mt-5 text-center">
+
+<div class="col-md-4">
+
+<h5>Machine Learning Detection</h5>
+
+<p>
+Detects DDoS, PortScan, BruteForce and Web attacks
+using a trained Random Forest model.
+</p>
+
+</div>
+
+
+<div class="col-md-4">
+
+<h5>Root Cause Analysis</h5>
+
+<p>
+Identifies abnormal network behaviour and explains
+the cause of traffic anomalies.
+</p>
+
+</div>
+
+
+<div class="col-md-4">
+
+<h5>Mitigation Recommendation</h5>
+
+<p>
+Suggests security measures to reduce attack impact
+and improve network performance.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

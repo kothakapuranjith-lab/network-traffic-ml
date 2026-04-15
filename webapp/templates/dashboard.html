@@ -1,0 +1,176 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2 class="mb-4">Security Analysis Dashboard</h2>
+
+    <!-- STATUS CARDS -->
+    <div class="row mb-4">
+
+        <div class="col-md-4">
+            <div class="card shadow-sm p-3 text-center">
+                <h6>Traffic Status</h6>
+                <h3 class="{% if result.traffic_status != 'BENIGN' %}text-danger{% else %}text-success{% endif %}">
+                    {{ result.traffic_status }}
+                </h3>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm p-3 text-center">
+                <h6>Severity Level</h6>
+                <h3 class="
+                    {% if result.severity_level == 'High' %}text-danger
+                    {% elif result.severity_level == 'Medium' %}text-warning
+                    {% else %}text-success{% endif %}">
+                    {{ result.severity_level }}
+                </h3>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm p-3 text-center">
+                <h6>Confidence Score</h6>
+                <h3>{{ result.confidence_score }}%</h3>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ROOT CAUSE -->
+    <div class="card shadow-sm p-3 mb-3">
+        <h5>Root Cause</h5>
+        <p>{{ result.root_cause }}</p>
+    </div>
+
+    <!-- MITIGATION -->
+    <div class="card shadow-sm p-3 mb-3">
+        <h5>Recommended Mitigation</h5>
+        <p>{{ result.recommended_mitigation }}</p>
+    </div>
+
+    <!-- MITIGATION IMPACT -->
+    <div class="card shadow-sm p-3 mb-4">
+        <h5>Mitigation Impact</h5>
+        <ul>
+            <li>Packet Rate Reduction: {{ result.improvement.packet_rate_reduction }}%</li>
+            <li>Throughput Reduction: {{ result.improvement.throughput_reduction }}%</li>
+            <li>Latency Change: {{ result.improvement.latency_change }}%</li>
+        </ul>
+    </div>
+
+    <!-- CHARTS ROW -->
+    <div class="row">
+
+        <!-- ATTACK DISTRIBUTION -->
+        <div class="col-md-6">
+            <div class="card shadow-sm p-3">
+                <h5>Attack Distribution</h5>
+                <div style="height:300px;">
+                    <canvas id="distributionChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- MITIGATION GRAPH -->
+        <div class="col-md-6">
+            <div class="card shadow-sm p-3">
+                <h5>Mitigation Comparison</h5>
+                <div style="height:300px;">
+                    <canvas id="mitigationChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    // ==============================
+    // ATTACK DISTRIBUTION PIE
+    // ==============================
+    const distribution = {{ result.attack_distribution | tojson }};
+
+    if (distribution && Object.keys(distribution).length > 0) {
+
+        new Chart(document.getElementById("distributionChart"), {
+            type: "pie",
+            data: {
+                labels: Object.keys(distribution),
+                datasets: [{
+                    data: Object.values(distribution),
+                    backgroundColor: [
+                        "#28a745",
+                        "#dc3545",
+                        "#ffc107",
+                        "#17a2b8",
+                        "#6f42c1"
+                    ]
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false
+            }
+        });
+    }
+
+    // ==============================
+    // MITIGATION COMPARISON BAR
+    // ==============================
+
+    const before = [
+        {{ result.before_metrics.packet_rate }},
+        {{ result.before_metrics.throughput }},
+        {{ result.before_metrics.latency }}
+    ];
+
+    const after = [
+        {{ result.after_metrics.packet_rate }},
+        {{ result.after_metrics.throughput }},
+        {{ result.after_metrics.latency }}
+    ];
+
+    new Chart(document.getElementById("mitigationChart"), {
+        type: "bar",
+        data: {
+            labels: ["Packet Rate", "Throughput", "Latency"],
+            datasets: [
+                {
+                    label: "Before",
+                    data: before,
+                    backgroundColor: "#dc3545"
+                },
+                {
+                    label: "After",
+                    data: after,
+                    backgroundColor: "#28a745"
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        callback: function(value) {
+                            return value.toLocaleString();
+                        }
+                    }
+                }
+            }
+        }
+    });
+
+});
+</script>
+
+{% endblock %}

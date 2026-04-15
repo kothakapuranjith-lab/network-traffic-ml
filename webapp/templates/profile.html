@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container">
+
+<h2 class="mb-4">User Profile</h2>
+
+<div class="row">
+
+<div class="col-md-4">
+
+<div class="card shadow-sm p-4">
+
+<h5>User Information</h5>
+
+<hr>
+
+<p><b>Name:</b> {{ user.name }}</p>
+<p><b>Username:</b> {{ user.username }}</p>
+<p><b>Email:</b> {{ user.email }}</p>
+
+</div>
+
+</div>
+
+
+<div class="col-md-8">
+
+<div class="card shadow-sm p-4">
+
+<h5>Recent Activity</h5>
+
+<hr>
+
+<ul class="list-group">
+
+<li class="list-group-item">
+Dataset uploaded and analyzed
+</li>
+
+<li class="list-group-item">
+Traffic analysis dashboard viewed
+</li>
+
+<li class="list-group-item">
+Mitigation recommendation generated
+</li>
+
+<li class="list-group-item">
+Security chatbot interaction
+</li>
+
+</ul>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}
